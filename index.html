@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a2540">
+<title>Câu Cá Vạn Cân</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" class="ui hide">
+  <span id="money"></span><span id="bag"></span>
+  <button id="shopBtn">Cửa hàng</button><button id="fsBtn" aria-label="Toàn màn hình">⛶</button>
+</div>
+<div id="msg"></div>
+<div id="power" class="hide"><i class="zone"></i><b></b></div>
+<div id="fight" class="hide">
+  <small>Kéo cá</small><div class="bar"><b id="prog"></b></div>
+  <small>Sức căng dây</small><div class="bar"><b id="ten"></b></div>
+</div>
+<div id="card" class="hide"></div>
+<div id="shop" class="ui hide"><div class="box">
+  <h2>Cửa hàng</h2>
+  <p id="sellInfo"></p><button id="sell">Bán hết cá</button>
+  <p id="rodInfo"></p><button id="upRod"></button>
+  <p id="baitInfo"></p><button id="upBait"></button>
+  <button id="closeShop" class="ghost">Đóng</button>
+</div></div>
+<div id="start" class="ui">
+  <h1>Câu Cá<br><span>Vạn Cân</span></h1>
+  <p>Giữ để nạp lực, thả trong vùng cam để tăng may mắn. Khi cá cắn, giữ để cuộn dây và nhả ra lúc cá giật.</p>
+  <button id="goFull">Toàn màn hình và chơi</button>
+  <button id="goPlay" class="ghost">Chơi luôn</button>
+  <small>Điện thoại: chạm giữ màn hình. Máy tính: giữ chuột hoặc phím Space.</small>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

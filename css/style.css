@@ -42,3 +42,8 @@ button.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(2
 #start p{max-width:30em;margin:0}
 #start button{min-width:min(80vw,320px);font-size:1.2rem}
 @media (prefers-reduced-motion:reduce){#card.rainbow{animation:none}}
+#joy{position:fixed;left:max(24px,env(safe-area-inset-left));bottom:max(36px,env(safe-area-inset-bottom));
+ width:120px;height:120px;border-radius:50%;background:var(--glass);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+#joy i{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:var(--gold);pointer-events:none}
+@media (pointer:fine){#joy{display:none}}
+@media (pointer:coarse){#power,#fight{bottom:170px}}

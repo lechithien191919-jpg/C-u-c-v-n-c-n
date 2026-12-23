@@ -14,7 +14,7 @@
 <canvas id="c"></canvas>
 <div id="hud" class="ui hide">
   <span id="money"></span><span id="bag"></span><span id="lv"></span>
-  <button id="shopBtn">Cửa hàng</button><button id="fsBtn" aria-label="Toàn màn hình">⛶</button>
+  <button id="shopBtn">Cửa hàng</button><button id="muteBtn">Âm: Bật</button><button id="fsBtn" aria-label="Toàn màn hình">⛶</button>
 </div>
 <div id="msg"></div>
 <div id="power" class="hide"><i class="zone"></i><b></b></div>
@@ -24,6 +24,7 @@
 </div>
 <div id="card" class="hide"></div>
 <div id="joy" class="ui hide"><i></i></div>
+<button id="act" class="ui hide">QUĂNG CẦN</button>
 <div id="skills" class="ui hide">
   <button data-k="0" title="Kéo gần">Z</button><button data-k="1" title="Đòn mạnh">X</button><button data-k="2" title="Làm chậm cá">C</button><button data-k="3" title="Phá Phủ Trầm Châu">V</button>
 </div>
@@ -34,14 +35,31 @@
   <p id="baitInfo"></p><button id="upBait"></button>
   <p>Đi đảo:</p><div id="isl"></div>
   <button id="exp" class="ghost">Xuất mã lưu</button><button id="imp" class="ghost">Nhập mã lưu</button>
+  <button id="adBtn" class="ghost">Admin</button>
   <button id="closeShop" class="ghost">Đóng</button>
+</div></div>
+<div id="admin" class="ui hide"><div class="box">
+  <h2>Admin</h2>
+  <div id="adLogin"><input id="adPass" type="password" placeholder="Mật khẩu" style="width:100%"><button id="adGo" style="margin-top:8px">Vào</button></div>
+  <div id="adMain" class="hide">
+    <label>Xu <input id="adMoney" type="number"></label>
+    <label>Level <input id="adLv" type="number" min="1" max="30"></label>
+    <label>Cần câu <input id="adRod" type="number" min="1" max="10"></label>
+    <label>Mồi <input id="adBait" type="number" min="1" max="8"></label>
+    <button id="adApply">Áp dụng</button>
+    <label>Dây không đứt <input type="checkbox" id="adGod"></label>
+    <label>Cá chết 1 đòn <input type="checkbox" id="adKill"></label>
+    <label>Không hồi chiêu <input type="checkbox" id="adCd"></label>
+    <button id="adReset" class="ghost">Xoá toàn bộ save</button>
+  </div>
+  <button id="adClose" class="ghost">Đóng</button>
 </div></div>
 <div id="start" class="ui">
   <h1>Câu Cá<br><span>Vạn Cân</span></h1>
-  <p>Thả trong vùng cam để tăng may mắn. Khi cá cắn, bấm liên tục để đánh máu cá, đừng để dây bị kéo quá xa. Kỹ năng Z X C V mở dần theo level.</p>
+  <p>Giữ nút QUĂNG CẦN, thả trong vùng cam để tăng may mắn. Khi cá cắn, bấm liên tục để đánh máu cá, đừng để dây bị kéo quá xa. Kỹ năng Z X C V mở dần theo level.</p>
   <button id="goFull">Toàn màn hình và chơi</button>
   <button id="goPlay" class="ghost">Chơi luôn</button>
-  <small>Điện thoại: chạm bấm, kéo để xoay, joystick để đi. Máy tính: Space, WASD, phím Z X C V.</small>
+  <small>Điện thoại: kéo vùng trống để xoay, joystick để đi. Máy tính: Space, WASD, phím Z X C V.</small>
 </div>
 <script type="module" src="js/main.js"></script>
 </body>

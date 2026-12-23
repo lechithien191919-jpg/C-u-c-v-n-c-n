@@ -13,30 +13,35 @@
 <body>
 <canvas id="c"></canvas>
 <div id="hud" class="ui hide">
-  <span id="money"></span><span id="bag"></span>
+  <span id="money"></span><span id="bag"></span><span id="lv"></span>
   <button id="shopBtn">Cửa hàng</button><button id="fsBtn" aria-label="Toàn màn hình">⛶</button>
 </div>
 <div id="msg"></div>
 <div id="power" class="hide"><i class="zone"></i><b></b></div>
 <div id="fight" class="hide">
-  <small>Kéo cá</small><div class="bar"><b id="prog"></b></div>
-  <small>Sức căng dây</small><div class="bar"><b id="ten"></b></div>
+  <small>Máu cá</small><div class="bar"><b id="prog"></b></div>
+  <small>Khoảng cách dây (đầy là đứt)</small><div class="bar"><b id="ten"></b></div>
 </div>
 <div id="card" class="hide"></div>
 <div id="joy" class="ui hide"><i></i></div>
+<div id="skills" class="ui hide">
+  <button data-k="0" title="Kéo gần">Z</button><button data-k="1" title="Đòn mạnh">X</button><button data-k="2" title="Làm chậm cá">C</button>
+</div>
 <div id="shop" class="ui hide"><div class="box">
-  <h2>Cửa hàng</h2>
+  <h2>Cửa hàng và bản đồ</h2>
   <p id="sellInfo"></p><button id="sell">Bán hết cá</button>
   <p id="rodInfo"></p><button id="upRod"></button>
   <p id="baitInfo"></p><button id="upBait"></button>
+  <p>Đi đảo:</p><div id="isl"></div>
+  <button id="exp" class="ghost">Xuất mã lưu</button><button id="imp" class="ghost">Nhập mã lưu</button>
   <button id="closeShop" class="ghost">Đóng</button>
 </div></div>
 <div id="start" class="ui">
   <h1>Câu Cá<br><span>Vạn Cân</span></h1>
-  <p>Giữ để nạp lực, thả trong vùng cam để tăng may mắn. Khi cá cắn, giữ để cuộn dây và nhả ra lúc cá giật.</p>
+  <p>Thả trong vùng cam để tăng may mắn. Khi cá cắn, bấm liên tục để đánh máu cá, đừng để dây bị kéo quá xa. Kỹ năng Z X C mở dần theo level.</p>
   <button id="goFull">Toàn màn hình và chơi</button>
   <button id="goPlay" class="ghost">Chơi luôn</button>
-  <small>Điện thoại: chạm giữ màn hình. Máy tính: giữ chuột hoặc phím Space.</small>
+  <small>Điện thoại: chạm bấm, kéo để xoay, joystick để đi. Máy tính: Space, WASD, phím Z X C.</small>
 </div>
 <script type="module" src="js/main.js"></script>
 </body>

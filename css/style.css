@@ -47,3 +47,7 @@ button.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(2
 #joy i{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:var(--gold);pointer-events:none}
 @media (pointer:fine){#joy{display:none}}
 @media (pointer:coarse){#power,#fight{bottom:170px}}
+#skills{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(36px,env(safe-area-inset-bottom));display:flex;gap:10px}
+#skills button{width:62px;height:62px;border-radius:50%;padding:0;font-size:1.2rem}
+#isl{display:flex;flex-direction:column;gap:6px}
+#hud{flex-wrap:wrap}

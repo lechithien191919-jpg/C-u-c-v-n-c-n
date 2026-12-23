@@ -16,7 +16,7 @@ export const setPower=p=>{$('power').lastElementChild.style.width=p*100+'%'};
 export const setBars=(hp,dist)=>{$('prog').style.width=Math.max(0,hp)*100+'%';
  const t=$('ten');t.style.width=Math.min(1,dist)*100+'%';t.style.background=`hsl(${120-Math.min(1,dist)*120},85%,52%)`};
 export function skills(cd,UNL){document.querySelectorAll('#skills button').forEach((b,k)=>{
- const lock=S.lv<UNL[k];b.disabled=lock||cd[k]>0;b.textContent=lock?'Lv'+UNL[k]:cd[k]>0?Math.ceil(cd[k]):'ZXC'[k]})}
+ const lock=S.lv<UNL[k];b.disabled=lock||cd[k]>0;b.textContent=lock?'Lv'+UNL[k]:cd[k]>0?Math.ceil(cd[k]):'ZXCV'[k]})}
 export function addXp(n){S.xp+=n;let up=false;
  while(S.lv<30&&S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;up=true}save();hud();return up}
 export function card(r,color,xp){

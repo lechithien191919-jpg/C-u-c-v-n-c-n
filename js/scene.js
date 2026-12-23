@@ -1,40 +1,43 @@
 import * as THREE from 'three';
+import {ISL} from './fish.js';
 export const wave=(x,z,t)=>Math.sin(x*.25+t*1.2)*.22+Math.cos(z*.2+t*1.5)*.2;
-// Trạng thái người chơi: vị trí trên thuyền, hướng nhìn, góc cúi camera, hướng thân, độ đi bộ, tư thế cần
+// Người chơi: vị trí trên đảo, hướng nhìn, góc cúi camera, hướng thân, độ đi bộ, tư thế cần
 export const pl={x:0,z:0,yaw:0,pitch:.3,face:0,walk:0,pose:0};
+export const IC={x:0,z:4}; // tâm đảo
 
 export function createScene(canvas){
  const R=new THREE.WebGLRenderer({canvas,antialias:true});
  R.setPixelRatio(Math.min(devicePixelRatio||1,2));
- const S=new THREE.Scene();
+ const S=new THREE.Scene(),V=THREE.Vector3;
  const g=document.createElement('canvas');g.width=2;g.height=256;const x=g.getContext('2d');
- const gr=x.createLinearGradient(0,0,0,256);
- [[0,'#1b2a6b'],[.45,'#ff7e5f'],[.6,'#ffd29a'],[1,'#ffd29a']].forEach(a=>gr.addColorStop(...a));
- x.fillStyle=gr;x.fillRect(0,0,2,256);
  const sky=new THREE.CanvasTexture(g);sky.colorSpace=THREE.SRGBColorSpace;S.background=sky;
+ function paint(c){const h='#'+c.toString(16).padStart(6,'0'),gr=x.createLinearGradient(0,0,0,256);
+  gr.addColorStop(0,'#1b2a6b');gr.addColorStop(.6,h);gr.addColorStop(1,h);x.fillStyle=gr;x.fillRect(0,0,2,256);sky.needsUpdate=true}
  S.fog=new THREE.Fog(0xffb98a,30,150);
- S.add(new THREE.HemisphereLight(0xffd9b0,0x234a6a,1.1));
+ const hemi=new THREE.HemisphereLight(0xffd9b0,0x234a6a,1.1);S.add(hemi);
  const sun=new THREE.DirectionalLight(0xffe0b0,1.8);sun.position.set(-30,25,-40);S.add(sun);
  const disc=new THREE.Mesh(new THREE.SphereGeometry(7,24,16),new THREE.MeshBasicMaterial({color:0xfff2c0,fog:false}));
  disc.position.set(-30,10,-130);S.add(disc);
  const wg=new THREE.PlaneGeometry(260,260,70,70);wg.rotateX(-Math.PI/2);const wp=wg.attributes.position;
- S.add(new THREE.Mesh(wg,new THREE.MeshStandardMaterial({color:0x1d6fa5,flatShading:true,roughness:.3,
-  metalness:.1,transparent:true,opacity:.88})));
-
+ const wm=new THREE.MeshStandardMaterial({color:0x1d6fa5,flatShading:true,roughness:.3,metalness:.1,transparent:true,opacity:.88});
+ S.add(new THREE.Mesh(wg,wm));
  const mk=(geo,c,r=.8)=>new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:c,roughness:r}));
- const V=THREE.Vector3;
- // Thuyền
- const boat=new THREE.Group();
- const hull=mk(new THREE.BoxGeometry(4,.9,8),0x8a5a33);hull.position.y=.1;
- const deck=mk(new THREE.BoxGeometry(3.6,.2,7.6),0xc99a62);deck.position.y=.6;
- const cabin=mk(new THREE.BoxGeometry(2,1.6,1.6),0xf2efe6);cabin.position.set(0,1.5,3);
- const roof=mk(new THREE.BoxGeometry(2.3,.2,1.9),0xff6b6b);roof.position.set(0,2.4,3);
- boat.add(hull,deck,cabin,roof);
- [-1.75,1.75].forEach(s=>{const r=mk(new THREE.BoxGeometry(.08,.5,7),0xf2efe6);r.position.set(s,1,0);boat.add(r)});
- boat.position.z=-1;S.add(boat);
 
- // Ngư dân (chân chạm sàn, nhìn về -z)
- const P=new THREE.Group(),body=new THREE.Group();P.add(body);boat.add(P);
+ // Đảo: cát + cỏ + cây dừa
+ const sandM=new THREE.MeshStandardMaterial({roughness:.95}),grassM=new THREE.MeshStandardMaterial({roughness:.9});
+ const sand=new THREE.Mesh(new THREE.CylinderGeometry(9.5,10.5,1,28),sandM);sand.position.set(IC.x,-.15,IC.z);
+ const grass=new THREE.Mesh(new THREE.CylinderGeometry(7.5,7.9,.2,28),grassM);grass.position.set(IC.x,.45,IC.z);
+ S.add(sand,grass);
+ const trees=[];
+ for(let k=0;k<8;k++){const a=Math.PI*(.12+.76*k/7),r=6.3+(k%2)*.8,tr=new THREE.Group();
+  const tk=mk(new THREE.CylinderGeometry(.14,.24,3,8),0x7a4e2a);tk.position.y=1.5;
+  const lf=mk(new THREE.SphereGeometry(1.2,10,8),0x2f9e4f);lf.scale.y=.45;lf.position.y=3.1;
+  tr.add(tk,lf);tr.position.set(IC.x+Math.cos(a)*r,.5,IC.z+Math.sin(a)*r);tr.rotation.y=k;S.add(tr);trees.push(tr)}
+ // Đá + hòm kho báu trang trí
+ const rock=mk(new THREE.DodecahedronGeometry(.8,0),0x7d8590);rock.position.set(IC.x+4.5,.7,IC.z-3);S.add(rock);
+
+ // Ngư dân
+ const P=new THREE.Group(),body=new THREE.Group();P.add(body);S.add(P);
  const SK=0xf2c29b,JK=0xffc928,PT=0x24324f,BR=0x5a3a22;
  const legs=[-1,1].map(s=>{const l=new THREE.Group();l.position.set(s*.13,.9,0);
   const c=mk(new THREE.CapsuleGeometry(.09,.5,4,8),PT);c.position.y=-.4;
@@ -59,7 +62,6 @@ export function createScene(canvas){
   const m=mk(new THREE.CapsuleGeometry(.07,.38,4,8),JK);m.position.y=-.27;
   const h=mk(new THREE.SphereGeometry(.07,10,8),SK);h.position.y=-.55;a.add(m,h);body.add(a);return a};
  const armL=arm(-1),armR=arm(1);
- // Cần câu cầm ở tay phải
  const rg=new THREE.Group();rg.position.set(.3,1.25,-.52);body.add(rg);
  const rm=mk(new THREE.CylinderGeometry(.02,.045,3.6,8),0x222222);rm.position.y=1.8;
  const hd=mk(new THREE.CylinderGeometry(.055,.055,.45,8),0xb5651d);hd.position.y=.2;
@@ -92,7 +94,9 @@ export function createScene(canvas){
   cam.fov=cam.aspect<1?80:58;cam.updateProjectionMatrix()}
  addEventListener('resize',resize);resize();
 
- const tip=()=>tipO.getWorldPosition(new V()),where=()=>P.getWorldPosition(new V());
+ function setIsland(i){const I=ISL[i];sandM.color.setHex(I.sand);grassM.color.setHex(I.grass);wm.color.setHex(I.water);
+  S.fog.color.setHex(I.fog);hemi.color.setHex(I.fog);paint(I.fog);trees.forEach((t,k)=>t.visible=k<I.trees)}
+ const tip=()=>tipO.getWorldPosition(new V()),where=()=>P.position.clone();
  function setFish(r){const c=r.t.c;rainbow=c<0;if(!rainbow)fm.color.setHex(c);fish.scale.setScalar(.45+r.t.s*.4)}
  function burst(t,p){const col=new THREE.Color();
   for(let i=0;i<N;i++){pp.set([p.x,p.y,p.z],i*3);
@@ -102,18 +106,15 @@ export function createScene(canvas){
   life=1.6;pts.visible=true}
  function render(t,dt){
   for(let i=0;i<wp.count;i++)wp.setY(i,wave(wp.getX(i),wp.getZ(i),t));wp.needsUpdate=true;
-  boat.position.y=wave(0,0,t)*.8;boat.rotation.z=Math.sin(t*1.1)*.03;boat.rotation.x=Math.cos(t*.9)*.02;
-  // nhân vật: đi bộ, thở, tư thế cần
   const A=t*9,w=pl.walk;
-  P.position.set(pl.x,.7,pl.z);P.rotation.y=-pl.face;
+  P.position.set(pl.x,.55,pl.z);P.rotation.y=-pl.face;
   legs[0].rotation.x=Math.sin(A)*.6*w;legs[1].rotation.x=-Math.sin(A)*.6*w;
   armL.rotation.x=.5-Math.sin(A)*.5*w;armR.rotation.x=1.2;
   body.position.y=Math.abs(Math.sin(A))*.05*w+Math.sin(t*2)*.01;
   torso.scale.y=1+Math.sin(t*2)*.015;head.rotation.y=Math.sin(t*.7)*.1*(1-w);
   rg.rotation.x=-1.02+pl.pose*.8;
   S.updateMatrixWorld();
-  // camera quay quanh người chơi
-  const Pw=where(),fx=Math.sin(pl.yaw),fz=-Math.cos(pl.yaw),D=cam.aspect<1?8:6.5,cp=Math.cos(pl.pitch),sp=Math.sin(pl.pitch);
+  const Pw=P.position,fx=Math.sin(pl.yaw),fz=-Math.cos(pl.yaw),D=cam.aspect<1?8:6.5,cp=Math.cos(pl.pitch),sp=Math.sin(pl.pitch);
   cam.position.set(Pw.x-fx*D*cp,Pw.y+1.8+D*sp,Pw.z-fz*D*cp);
   cam.lookAt(Pw.x+fx*8,Pw.y+1.3,Pw.z+fz*8);
   if(rainbow)fm.color.setHSL((t*.6)%1,1,.55);
@@ -124,5 +125,5 @@ export function createScene(canvas){
   if(life>0){life-=dt;for(let i=0;i<N;i++){pv[i*3+1]-=7*dt;for(let j=0;j<3;j++)pp[i*3+j]+=pv[i*3+j]*dt}
    pg.attributes.position.needsUpdate=true;pm.opacity=Math.min(1,life);if(life<=0)pts.visible=false}
   R.render(S,cam)}
- return{bob,fish,tip,where,burst,setFish,render};
+ return{bob,fish,tip,where,burst,setFish,setIsland,render};
 }

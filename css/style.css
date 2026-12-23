@@ -51,3 +51,10 @@ button.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(2
 #skills button{width:62px;height:62px;border-radius:50%;padding:0;font-size:1.2rem}
 #isl{display:flex;flex-direction:column;gap:6px}
 #hud{flex-wrap:wrap}
+#act{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(120px,calc(env(safe-area-inset-bottom) + 112px));
+ width:118px;height:118px;border-radius:50%;font-size:1rem;line-height:1.1;padding:0;background:var(--coral);color:#fff;
+ box-shadow:0 6px 0 #a83a3a;touch-action:none}
+#act:active{transform:translateY(4px);box-shadow:0 2px 0 #a83a3a}
+.box{max-height:90vh;overflow:auto}
+.box label{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.box input[type=number],.box input[type=password]{width:130px;padding:.4em;border-radius:8px;border:0;font:inherit}
